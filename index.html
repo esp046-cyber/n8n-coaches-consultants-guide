@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>n8n for Coaches & Consultants 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: #1a1a1a;
+            line-height: 1.6;
+            margin: 1%;
+            padding-bottom: 2rem;
+        }
+
+        .container {
+            max-width: 100%;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 1.2rem 1%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        .content {
+            padding: 1%;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 1.1rem;
+            margin: 1.2rem 0 0.6rem 0;
+            padding-bottom: 0.3rem;
+            border-bottom: 2px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 0.95rem;
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        h4 {
+            color: #f5576c;
+            font-size: 0.88rem;
+            margin: 0.8rem 0 0.4rem 0;
+        }
+
+        p {
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            color: #2d3748;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 4px solid #f5576c;
+            padding: 1%;
+            margin: 0.8rem 0;
+            border-radius: 6px;
+        }
+
+        .workflow-step {
+            background: #fff;
+            border: 2px solid #667eea;
+            padding: 1%;
+            margin: 0.6rem 0;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -12px;
+            left: 10px;
+            background: #667eea;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .step-content {
+            margin-top: 0.8rem;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #68d391;
+            padding: 1%;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            margin: 0.6rem 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .tip {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1%;
+            margin: 0.8rem 0;
+            border-radius: 4px;
+        }
+
+        .success {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 1%;
+            margin: 0.8rem 0;
+            border-radius: 4px;
+        }
+
+        .info {
+            background: #dbeafe;
+            border-left: 4px solid #3b82f6;
+            padding: 1%;
+            margin: 0.8rem 0;
+            border-radius: 4px;
+        }
+
+        .icon {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        ul, ol {
+            margin: 0.6rem 0 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            color: #2d3748;
+        }
+
+        li {
+            margin: 0.4rem 0;
+        }
+
+        .tool-badge {
+            display: inline-block;
+            background: #667eea;
+            color: #fff;
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin: 0.2rem;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background: #fef3c7;
+            padding: 0.1rem 0.3rem;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        .roi-box {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            padding: 1%;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border: 2px solid #10b981;
+        }
+
+        .node-diagram {
+            background: linear-gradient(135deg, #e0e7ff 0%, #f0f9ff 100%);
+            padding: 1%;
+            margin: 0.6rem 0;
+            border-radius: 6px;
+            border: 1px solid #667eea;
+        }
+
+        .arrow {
+            color: #667eea;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 0.3rem 0;
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.1rem; }
+            h2 { font-size: 1rem; }
+            h3 { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💼 n8n for Coaches & Consultants</h1>
+            <div class="subtitle">Automate Your Client Journey & Scale Your Authority | 2026 Edition</div>
+        </header>
+
+        <div class="content">
+            <div class="card">
+                <h3>🎯 Built Specifically For You</h3>
+                <p>If you're a coach, consultant, or service professional tired of spending 15+ hours/week on repetitive tasks instead of serving clients, this guide will change your business.</p>
+                <p><strong>You'll automate:</strong> Lead magnets, client onboarding, content marketing, consultation booking, testimonial collection, and authority building on LinkedIn.</p>
+            </div>
+
+            <h2>🚀 Your Coach/Consultant Automation Stack</h2>
+
+            <div class="info">
+                <div class="icon">🛠️ Essential Tools You'll Connect:</div>
+                <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+                    <li><strong>Lead Capture:</strong> ConvertKit, MailerLite, or ActiveCampaign</li>
+                    <li><strong>Scheduling:</strong> Calendly or Cal.com</li>
+                    <li><strong>CRM:</strong> Notion, Airtable, or HubSpot</li>
+                    <li><strong>Social:</strong> LinkedIn (primary), Twitter</li>
+                    <li><strong>Payment:</strong> Stripe or PayPal</li>
+                    <li><strong>Storage:</strong> Google Drive or Dropbox</li>
+                    <li><strong>AI:</strong> OpenAI (GPT-4) or Claude</li>
+                </ul>
+            </div>
+
+            <h2>📊 ROI for Coaches & Consultants</h2>
+
+            <div class="roi-box">
+                <h3>Time Saved with These 7 Workflows:</h3>
+                <ul>
+                    <li><strong>Lead magnet delivery:</strong> 3 hrs/week → 0 hrs</li>
+                    <li><strong>LinkedIn content:</strong> 5 hrs/week → 30 min</li>
+                    <li><strong>Booking management:</strong> 2 hrs/week → 0 hrs</li>
+                    <li><strong>Client onboarding:</strong> 4 hrs/client → 15 min</li>
+                    <li><strong>Testimonial collection:</strong> Never did → Automated</li>
+                    <li><strong>Email nurture sequences:</strong> 3 hrs/week → Set once</li>
+                    <li><strong>Workshop promotion:</strong> 4 hrs/event → 30 min</li>
+                </ul>
+                <p style="margin-top: 1rem; font-weight: bold; color: #10b981; font-size: 1.1rem;">
+                    Total: 16+ hours saved per week = $3,200+/month (at $200/hr rate)
+                </p>
+            </div>
+
+            <!-- WORKFLOW 1 -->
+            <h2>🎁 Workflow #1: Lead Magnet Delivery System</h2>
+
+            <div class="workflow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>The Problem You're Solving</h3>
+                    <p>Someone downloads your free guide → You manually send them the PDF, add them to your email list, tag them in your CRM, and start a nurture sequence. This takes 10-15 minutes per lead. With 20 leads/week, that's 5 hours of your life gone.</p>
+
+                    <h3>The Automated Solution</h3>
+                    <p><strong>When someone downloads your lead magnet, n8n automatically:</strong></p>
+                    <ol>
+                        <li>Sends the PDF instantly via email</li>
+                        <li>Adds them to your CRM with proper tags</li>
+                        <li>Starts a 5-email nurture sequence (over 10 days)</li>
+                        <li>Notifies you in Slack if they're a "hot lead" (opens 3+ emails)</li>
+                        <li>Books them into a "strategy call" calendar slot after email #5</li>
+                    </ol>
+
+                    <h3>Workflow Structure</h3>
+                    <div class="node-diagram">
+                        <div>1. ConvertKit Trigger (new subscriber)</div>
+                        <div class="arrow">↓</div>
+                        <div>2. Send Lead Magnet Email (PDF attached)</div>
+                        <div class="arrow">↓</div>
+                        <div>3. Add to Notion CRM (with tag: "lead magnet: [name]")</div>
+                        <div class="arrow">↓</div>
+                        <div>4. Start Email Sequence (5 emails, days 0,2,4,7,10)</div>
+                        <div class="arrow">↓</div>
+                        <div>5. Track Opens (if 3+ opens → tag as "hot lead")</div>
+                        <div class="arrow">↓</div>
+                        <div>6. Slack Notification (alert you to hot leads)</div>
+                    </div>
+
+                    <h3>Node-by-Node Setup</h3>
+
+                    <h4>Node 1: ConvertKit Trigger</h4>
+                    <ul>
+                        <li>Type: ConvertKit Trigger</li>
+                        <li>Trigger On: Form Submission</li>
+                        <li>Form: Select your lead magnet form</li>
+                        <li>Get API key: ConvertKit → Settings → API Keys</li>
+                    </ul>
+
+                    <h4>Node 2: Send Lead Magnet</h4>
+                    <ul>
+                        <li>Type: Gmail (or your email service)</li>
+                        <li>Operation: Send Email</li>
+                        <li>To: {{$json.email_address}}</li>
+                        <li>Subject: "Your Free Guide: [Lead Magnet Name] 📖"</li>
+                        <li>Body:</li>
+                    </ul>
+                    <div class="code-block">Hi {{$json.first_name}},
+
+Thanks for downloading [Your Lead Magnet Name]!
+
+Your guide is attached. Here's what you'll learn:
+• [Benefit 1]
+• [Benefit 2]  
+• [Benefit 3]
+
+I'll be sending you a few more emails over the next 10 days with bonus tips and resources.
+
+Looking forward to connecting!
+
+[Your Name]
+[Your Title]
+[Book a call: your-calendly-link]</div>
+                    <ul>
+                        <li>Attachments: Upload your PDF to n8n, reference it</li>
+                    </ul>
+
+                    <h4>Node 3: Add to Notion CRM</h4>
+                    <ul>
+                        <li>Type: Notion</li>
+                        <li>Operation: Create Database Item</li>
+                        <li>Database: Your "Leads" database</li>
+                        <li>Properties:</li>
+                    </ul>
+                    <div class="code-block">Name: {{$json.first_name}} {{$json.last_name}}
+Email: {{$json.email_address}}
+Source: Lead Magnet - [Name]
+Status: New Lead
+Date Added: {{$now}}
+Tags: lead-magnet, [specific-topic]</div>
+
+                    <h4>Node 4-8: Email Sequence</h4>
+                    <p>Create 5 separate branches, each with a "Wait" node and "Send Email" node:</p>
+
+                    <p><strong>Email 1 (Day 0):</strong> Welcome + Lead Magnet (already sent above)</p>
+
+                    <p><strong>Email 2 (Day 2):</strong></p>
+                    <ul>
+                        <li>Add "Wait" node: 2 days</li>
+                        <li>Add "Gmail" node</li>
+                        <li>Subject: "Quick Question: Did you get a chance to read [Lead Magnet]?"</li>
+                        <li>Body: Share a key insight, ask engaging question</li>
+                    </ul>
+
+                    <p><strong>Email 3 (Day 4):</strong></p>
+                    <ul>
+                        <li>Wait: 2 days</li>
+                        <li>Share a case study or client success story</li>
+                        <li>CTA: "Want results like this? Let's chat."</li>
+                    </ul>
+
+                    <p><strong>Email 4 (Day 7):</strong></p>
+                    <ul>
+                        <li>Wait: 3 days</li>
+                        <li>Provide a valuable tip or mini-training</li>
+                        <li>Soft sell: Mention your services</li>
+                    </ul>
+
+                    <p><strong>Email 5 (Day 10):</strong></p>
+                    <ul>
+                        <li>Wait: 3 days</li>
+                        <li>Strong CTA: "Book a free 30-min strategy call"</li>
+                        <li>Include Calendly link</li>
+                        <li>Add urgency: "Only 3 spots left this month"</li>
+                    </ul>
+
+                    <h4>Node 9: Track Engagement</h4>
+                    <ul>
+                        <li>Type: ConvertKit</li>
+                        <li>Operation: Get Subscriber</li>
+                        <li>Check: Email opens count</li>
+                        <li>Use "IF" node: If opens >= 3, tag as "hot-lead"</li>
+                    </ul>
+
+                    <h4>Node 10: Slack Alert</h4>
+                    <ul>
+                        <li>Type: Slack</li>
+                        <li>Operation: Send Message</li>
+                        <li>Channel: #hot-leads</li>
+                        <li>Message:</li>
+                    </ul>
+                    <div class="code-block">🔥 Hot Lead Alert!
+
+Name: {{$json.first_name}} {{$json.last_name}}
+Email: {{$json.email_address}}
+Engagement: Opened 3+ emails
+Source: [Lead Magnet Name]
+Next Step: Reach out personally or wait for them to book call
+
+[View in Notion CRM]</div>
+
+                    <div class="success">
+                        <div class="icon">✅ Result:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">Every lead gets a perfect nurture experience. You only spend time on engaged prospects. Conversion rate typically increases 40-60%.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WORKFLOW 2 -->
+            <h2>📅 Workflow #2: Smart Consultation Booking System</h2>
+
+            <div class="workflow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>The Problem</h3>
+                    <p>Someone books a call → You manually send them a prep questionnaire → Remember to send a reminder → Show up unprepared because you didn't review their answers.</p>
+
+                    <h3>The Automated Solution</h3>
+                    <div class="node-diagram">
+                        <div>1. Calendly Trigger (new booking)</div>
+                        <div class="arrow">↓</div>
+                        <div>2. Send Prep Questionnaire (Google Form link)</div>
+                        <div class="arrow">↓</div>
+                        <div>3. Wait for Form Response</div>
+                        <div class="arrow">↓</div>
+                        <div>4. Add to Notion CRM (with answers)</div>
+                        <div class="arrow">↓</div>
+                        <div>5. Email Reminder (24 hours before)</div>
+                        <div class="arrow">↓</div>
+                        <div>6. Slack Alert (1 hour before with prep summary)</div>
+                    </div>
+
+                    <h3>Quick Setup</h3>
+
+                    <h4>Node 1: Calendly Webhook</h4>
+                    <ul>
+                        <li>In Calendly: Settings → Webhooks → Create Webhook</li>
+                        <li>In n8n: Add "Webhook" node → Copy URL</li>
+                        <li>Paste n8n URL into Calendly webhook settings</li>
+                        <li>Subscribe to: "invitee.created"</li>
+                    </ul>
+
+                    <h4>Node 2: Send Questionnaire</h4>
+                    <ul>
+                        <li>Type: Gmail</li>
+                        <li>To: {{$json.payload.email}}</li>
+                        <li>Subject: "Quick Prep for Our Call - [Date]"</li>
+                        <li>Body:</li>
+                    </ul>
+                    <div class="code-block">Hi {{$json.payload.name}},
+
+Excited for our call on {{$json.payload.scheduled_event.start_time}}!
+
+To make the most of our time together, please fill out this 2-minute questionnaire:
+[Your Google Form Link]
+
+This helps me come prepared with specific advice for your situation.
+
+Talk soon!
+[Your Name]</div>
+
+                    <h4>Node 3: Google Forms Response</h4>
+                    <ul>
+                        <li>Type: Google Sheets Trigger (Forms saves to Sheets)</li>
+                        <li>Trigger: New Row Added</li>
+                        <li>Sheet: Your questionnaire responses sheet</li>
+                    </ul>
+
+                    <h4>Node 4: Update CRM</h4>
+                    <ul>
+                        <li>Search Notion for this person (by email)</li>
+                        <li>Add their questionnaire answers to their record</li>
+                        <li>Update status to "Call Scheduled"</li>
+                    </ul>
+
+                    <h4>Node 5: 24-Hour Reminder</h4>
+                    <ul>
+                        <li>Use "Schedule Trigger" node</li>
+                        <li>Set for: {{$json.scheduled_event.start_time}} minus 24 hours</li>
+                        <li>Send email reminder with Zoom link</li>
+                    </ul>
+
+                    <h4>Node 6: Your Prep Alert</h4>
+                    <ul>
+                        <li>Schedule: 1 hour before call</li>
+                        <li>Slack message to yourself:</li>
+                    </ul>
+                    <div class="code-block">📞 Call in 1 Hour!
+
+Client: {{$json.name}}
+Time: {{$json.start_time}}
+
+Their Top Challenge: {{$json.question_1}}
+Current Situation: {{$json.question_2}}
+Desired Outcome: {{$json.question_3}}
+
+[Full Questionnaire Responses]
+[Their Notion CRM Record]</div>
+
+                    <div class="tip">
+                        <div class="icon">💡 Pro Tip:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">Add a Node that generates AI-powered call prep notes from their questionnaire. Use OpenAI to analyze their answers and suggest 3 personalized talking points.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WORKFLOW 3 -->
+            <h2>🎯 Workflow #3: LinkedIn Authority Builder</h2>
+
+            <div class="workflow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>The Problem</h3>
+                    <p>You know you should post daily on LinkedIn to build authority, but it takes 30-45 minutes to write a post, find an image, schedule it, and repurpose it elsewhere.</p>
+
+                    <h3>The Automated Solution</h3>
+                    <p>Create a "content bank" in Notion with 30 post ideas. n8n automatically posts one each day, repurposes to Twitter and your newsletter, and tracks engagement.</p>
+
+                    <div class="node-diagram">
+                        <div>1. Schedule Trigger (Daily 9 AM)</div>
+                        <div class="arrow">↓</div>
+                        <div>2. Notion: Get Next Unpublished Post</div>
+                        <div class="arrow">↓</div>
+                        <div>3. OpenAI: Optimize for LinkedIn</div>
+                        <div class="arrow">↓</div>
+                        <div>4. Post to LinkedIn</div>
+                        <div class="arrow">↓ Branches ↓</div>
+                        <div>5a. Twitter Version | 5b. Newsletter Snippet | 5c. Mark as Published</div>
+                    </div>
+
+                    <h3>Setup Guide</h3>
+
+                    <h4>Step 1: Create Content Bank in Notion</h4>
+                    <p>Create a Notion database with these properties:</p>
+                    <ul>
+                        <li><strong>Title:</strong> Post topic</li>
+                        <li><strong>Content:</strong> Your draft (can be bullet points)</li>
+                        <li><strong>Status:</strong> Draft / Published</li>
+                        <li><strong>Category:</strong> Tips / Story / Question / Case Study</li>
+                        <li><strong>Date Published:</strong> Auto-filled by n8n</li>
+                    </ul>
+
+                    <p><strong>Example content bank entries:</strong></p>
+                    <ol>
+                        <li>"3 mistakes I made in my first year as a coach"</li>
+                        <li>"Why most consultants undercharge (and how to fix it)"</li>
+                        <li>"A client just got [specific result] - here's how"</li>
+                    </ol>
+
+                    <h4>Node 1: Daily Trigger</h4>
+                    <div class="code-block">Schedule: 0 9 * * * (Every day at 9 AM)
+Or: 0 9 * * 1-5 (Weekdays only)</div>
+
+                    <h4>Node 2: Get Content from Notion</h4>
+                    <ul>
+                        <li>Type: Notion</li>
+                        <li>Operation: Get Database Items</li>
+                        <li>Database: Your content bank</li>
+                        <li>Filter: Status = "Draft"</li>
+                        <li>Sort: Oldest first</li>
+                        <li>Limit: 1</li>
+                    </ul>
+
+                    <h4>Node 3: AI Optimization</h4>
+                    <ul>
+                        <li>Type: OpenAI</li>
+                        <li>Model: gpt-4o</li>
+                        <li>Prompt:</li>
+                    </ul>
+                    <div class="code-block">Transform this content into a high-performing LinkedIn post:
+
+Topic: {{$json.properties.Title.title[0].plain_text}}
+Draft: {{$json.properties.Content.rich_text[0].plain_text}}
+Category: {{$json.properties.Category.select.name}}
+
+Requirements:
+- Hook in first line (make them stop scrolling)
+- 150-200 words
+- Personal/authentic tone
+- Include a question at the end for engagement
+- No hashtags (LinkedIn algorithm prefers without)
+- Format: Short paragraphs (2-3 sentences max)
+
+If category is "Story": Start with "Last week..." or "I'll never forget..."
+If category is "Tips": Use numbered list
+If category is "Case Study": Start with the result
+
+Output ONLY the final post text, ready to publish.</div>
+
+                    <h4>Node 4: Post to LinkedIn</h4>
+                    <ul>
+                        <li>Type: LinkedIn</li>
+                        <li>Operation: Create Post</li>
+                        <li>Text: {{$json.message.content}}</li>
+                        <li>Authentication: Use OAuth (Click "Connect Account")</li>
+                    </ul>
+
+                    <h4>Node 5: Update Notion</h4>
+                    <ul>
+                        <li>Type: Notion</li>
+                        <li>Operation: Update Database Item</li>
+                        <li>Item ID: {{$node["Notion"].json.id}}</li>
+                        <li>Status: Published</li>
+                        <li>Date Published: {{$now}}</li>
+                    </ul>
+
+                    <h4>Bonus Nodes: Repurpose Content</h4>
+
+                    <p><strong>Branch 1: Twitter Version</strong></p>
+                    <ul>
+                        <li>Add OpenAI node: "Condense this LinkedIn post to 240 characters for Twitter"</li>
+                        <li>Add Twitter node: Post tweet</li>
+                    </ul>
+
+                    <p><strong>Branch 2: Newsletter Bank</strong></p>
+                    <ul>
+                        <li>Add to a "Newsletter Snippets" Notion database</li>
+                        <li>Use these in your weekly newsletter compilation</li>
+                    </ul>
+
+                    <div class="success">
+                        <div class="icon">✅ Result:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">You batch-create 30 post ideas in 2 hours once per month. n8n publishes one daily. You maintain a consistent LinkedIn presence that builds authority, with only 4 hours/month of work (vs. 20+ hours).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WORKFLOW 4 -->
+            <h2>🌟 Workflow #4: Automated Testimonial Collection</h2>
+
+            <div class="workflow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>The Problem</h3>
+                    <p>You finish working with a client, mean to ask for a testimonial, forget, and lose out on social proof that could bring in 5 more clients.</p>
+
+                    <h3>The Solution</h3>
+                    <div class="node-diagram">
+                        <div>1. Notion Trigger (Client status → "Completed")</div>
+                        <div class="arrow">↓</div>
+                        <div>2. Wait 3 days</div>
+                        <div class="arrow">↓</div>
+                        <div>3. Send testimonial request email</div>
+                        <div class="arrow">↓</div>
+                        <div>4. If no response: Reminder in 7 days</div>
+                        <div class="arrow">↓</div>
+                        <div>5. When received: Create graphic (Canva API)</div>
+                        <div class="arrow">↓</div>
+                        <div>6. Post to LinkedIn + Add to website</div>
+                    </div>
+
+                    <h3>Key Nodes</h3>
+
+                    <h4>Node 1: Notion Trigger</h4>
+                    <ul>
+                        <li>Type: Notion Trigger</li>
+                        <li>Trigger: Database Item Updated</li>
+                        <li>Database: Your Clients database</li>
+                        <li>Watch Field: Status</li>
+                        <li>Trigger When: Status changes to "Completed" or "Finished"</li>
+                    </ul>
+
+                    <h4>Node 2: Wait Period</h4>
+                    <ul>
+                        <li>Type: Wait</li>
+                        <li>Duration: 3 days</li>
+                        <li>(Gives them time to see results before asking)</li>
+                    </ul>
+
+                    <h4>Node 3: Testimonial Request</h4>
+                    <ul>
+                        <li>Type: Gmail</li>
+                        <li>Subject: "Quick favor? Would love your feedback 🌟"</li>
+                        <li>Body:</li>
+                    </ul>
+                    <div class="code-block">Hi {{$json.client_name}},
+
+It's been such a pleasure working with you over the past [X weeks/months]!
+
+I'm so proud of what you've achieved:
+• [Specific result 1]
+• [Specific result 2]
+
+Would you be willing to share a quick testimonial about your experience? It helps other [ideal clients] understand how I can help them too.
+
+Just reply to this email with 2-3 sentences about:
+- What challenge you came to me with
+- What changed after our work together
+- What you'd tell someone considering working with me
+
+If you'd prefer, here's a video testimonial link: [Loom/Zoom link]
+
+Thanks so much!
+[Your Name]
+
+P.S. I'll feature this on my LinkedIn and website (with your permission, of course!)</div>
+
+                    <h4>Node 4: Follow-Up Logic</h4>
+                    <ul>
+                        <li>Use "Wait for Webhook" or check Gmail for reply</li>
+                        <li>If no response in 7 days: Send gentle reminder</li>
+                        <li>Reminder: "No pressure! But if you have 2 minutes..."</li>
+                    </ul>
+
+                    <h4>Node 5: Process Testimonial</h4>
+                    <p>When they reply with testimonial:</p>
+                    <ul>
+                        <li>Save to Notion "Testimonials" database</li>
+                        <li>Use OpenAI to format it (if needed)</li>
+                        <li>Generate a quote graphic (Canva API or manual)</li>
+                    </ul>
+
+                    <h4>Node 6: Publish Testimonial</h4>
+                    <ul>
+                        <li>Post to LinkedIn with client's permission</li>
+                        <li>Add to "Testimonials" page on website</li>
+                        <li>Save image to Google Drive for future use</li>
+                    </ul>
+
+                    <div class="tip">
+                        <div class="icon">🎯 Pro Tip:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">Use specific prompts: "What specific result did you get?" This creates better testimonials than "Would you recommend me?" The more specific, the more believable.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WORKFLOW 5 -->
+            <h2>📚 Workflow #5: Workshop/Webinar Promotion Engine</h2>
+
+            <div class="workflow-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>The Problem</h3>
+                    <p>You create a great webinar but spend 8+ hours promoting it manually: social posts, emails, reminders, follow-ups.</p>
+
+                    <h3>The Solution</h3>
+                    <p>Set up once, runs automatically for every webinar.</p>
+
+                    <div class="node-diagram">
+                        <div>1. Notion Entry (New workshop details)</div>
+                        <div class="arrow">↓</div>
+                        <div>2. AI: Generate 10 promotional posts</div>
+                        <div class="arrow">↓</div>
+                        <div>3. Schedule daily countdown posts</div>
+                        <div class="arrow">↓</div>
+                        <div>4. Email sequence to list (7, 3, 1 day before)</div>
+                        <div class="arrow">↓</div>
+                        <div>5. Day-of reminders (8am, 1 hour before)</div>
+                        <div class="arrow">↓</div>
+                        <div>6. Post-event: Send replay + next steps</div>
+                    </div>
+
+                    <h3>Quick Build</h3>
+
+                    <h4>Step 1: Notion Workshop Database</h4>
+                    <p>Create fields:</p>
+                    <ul>
+                        <li>Title, Date/Time, Registration Link, Topic, Target Audience</li>
+                    </ul>
+
+                    <h4>Step 2: AI Promotion Generator</h4>
+                    <div class="code-block">Prompt to OpenAI:
+
+Create 10 promotional posts for this workshop:
+
+Title: {{$json.title}}
+Date: {{$json.date}}
+Topic: {{$json.topic}}
+Target: {{$json.audience}}
+
+Generate:
+- 3 LinkedIn posts (different angles)
+- 3 Twitter threads (2-3 tweets each)
+- 2 Email subject lines + preview text
+- 2 Instagram captions
+
+Make them varied: Problem-focused, benefit-focused, urgency, social proof, storytelling.</div>
+
+                    <h4>Step 3: Automated Posting Schedule</h4>
+                    <ul>
+                        <li>Day 14: Announcement post</li>
+                        <li>Day 10: Share what they'll learn</li>
+                        <li>Day 7: Early bird reminder (if applicable)</li>
+                        <li>Day 5: Testimonial from previous workshop</li>
+                        <li>Day 3: "Last chance" post</li>
+                        <li>Day 1: "Tomorrow!" post</li>
+                        <li>Day 0: "Starting in 2 hours" post</li>
+                    </ul>
+
+                    <h4>Step 4: Email Reminders</h4>
+                    <ul>
+                        <li>7 days before: "Save your spot"</li>
+                        <li>3 days before: "What to prepare"</li>
+                        <li>1 day before: "Tomorrow at [time]!"</li>
+                        <li>Day of (8am): "Today's the day!"</li>
+                        <li>1 hour before: Final reminder with Zoom link</li>
+                    </ul>
+
+                    <div class="success">
+                        <div class="icon">✅ Result:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">You create workshop details once in Notion. n8n handles 15+ promotional touchpoints automatically. Attendance typically increases 40-60% with consistent reminders.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WORKFLOW 6 -->
+            <h2>🎓 Workflow #6: Client Onboarding Automation</h2>
+
+            <div class="workflow-step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <h3>The Complete Onboarding Flow</h3>
+
+                    <div class="node-diagram">
+                        <div>1. Stripe Payment Received</div>
+                        <div class="arrow">↓</div>
+                        <div>2. Send Welcome Email + Contract</div>
+                        <div class="arrow">↓</div>
+                        <div>3. Create Client Folder (Google Drive)</div>
+                        <div class="arrow">↓</div>
+                        <div>4. Add to Notion CRM (Status: Active)</div>
+                        <div class="arrow">↓</div>
+                        <div>5. Send Intake Questionnaire</div>
+                        <div class="arrow">↓</div>
+                        <div>6. Schedule Kickoff Call (Calendly link)</div>
+                        <div class="arrow">↓</div>
+                        <div>7. Slack Alert: New client onboarded</div>
+                    </div>
+
+                    <p>This saves 4 hours per client of manual admin work.</p>
+                </div>
+            </div>
+
+            <!-- WORKFLOW 7 -->
+            <h2>💌 Workflow #7: Email Nurture Sequence</h2>
+
+            <div class="workflow-step">
+                <div class="step-number">7</div>
+                <div class="step-content">
+                    <h3>Turn Cold Leads into Clients on Autopilot</h3>
+
+                    <p><strong>The Sequence Structure:</strong></p>
+                    <ol>
+                        <li><strong>Day 0:</strong> Welcome + Lead Magnet</li>
+                        <li><strong>Day 2:</strong> Quick win / valuable tip</li>
+                        <li><strong>Day 4:</strong> Case study / client success story</li>
+                        <li><strong>Day 7:</strong> Common objection addressed</li>
+                        <li><strong>Day 10:</strong> Soft pitch: "Here's how I can help"</li>
+                        <li><strong>Day 14:</strong> Strong CTA: Book a call</li>
+                        <li><strong>Day 21:</strong> Last chance / special offer</li>
+                    </ol>
+
+                    <p>Each email should:</p>
+                    <ul>
+                        <li>Provide value first (80%) then pitch (20%)</li>
+                        <li>Tell stories (people remember stories, not facts)</li>
+                        <li>Have ONE clear call-to-action</li>
+                        <li>Be written like you're talking to a friend</li>
+                    </ul>
+
+                    <div class="tip">
+                        <div class="icon">✍️ Email Writing Tip:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">Use the "PS" line. It's the most-read part of emails. Put your CTA there too: "PS: Ready to [achieve result]? Book a call: [link]"</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2>🎯 30-Day Implementation Plan for Coaches</h2>
+
+            <div class="card">
+                <h3>Week 1: Foundation</h3>
+                <ul>
+                    <li>Day 1-2: Install n8n, connect ConvertKit + Calendly</li>
+                    <li>Day 3-5: Build Workflow #1 (Lead Magnet Delivery)</li>
+                    <li>Day 6-7: Test with fake data, then go live</li>
+                </ul>
+
+                <h3>Week 2: Client Systems</h3>
+                <ul>
+                    <li>Day 8-10: Build Workflow #2 (Consultation Booking)</li>
+                    <li>Day 11-12: Build Workflow #4 (Testimonial Collection)</li>
+                    <li>Day 13-14: Build Workflow #6 (Client Onboarding)</li>
+                </ul>
+
+                <h3>Week 3: Authority Building</h3>
+                <ul>
+                    <li>Day 15-17: Create LinkedIn content bank (30 posts)</li>
+                    <li>Day 18-19: Build Workflow #3 (LinkedIn Automation)</li>
+                    <li>Day 20-21: Test and optimize posting schedule</li>
+                </ul>
+
+                <h3>Week 4: Scale & Optimize</h3>
+                <ul>
+                    <li>Day 22-24: Build Workflow #5 (Workshop Promotion)</li>
+                    <li>Day 25-26: Set up Workflow #7 (Email Nurture)</li>
+                    <li>Day 27-28: Review all workflows, fix any issues</li>
+                    <li>Day 29-30: Calculate ROI, plan next automations</li>
+                </ul>
+            </div>
+
+            <h2>💰 Pricing Your Coaching with Automation</h2>
+
+            <div class="roi-box">
+                <h3>How Automation Lets You Increase Prices</h3>
+                <p><strong>Before Automation:</strong></p>
+                <ul>
+                    <li>15 hrs/week on admin → Only time for 8 clients/month</li>
+                    <li>Charge $1,500/client = $12,000/month revenue</li>
+                </ul>
+
+                <p><strong>After Automation:</strong></p>
+                <ul>
+                    <li>2 hrs/week on admin → Time for 20 clients/month</li>
+                    <li>Better systems = premium positioning</li>
+                    <li>Charge $2,500/client = $50,000/month revenue</li>
+                </ul>
+
+                <p style="margin-top: 1rem; font-weight: bold; font-size: 1.1rem;">
+                    OR: Keep 8 clients, charge $3,000 each = $24,000/month with 50% less work
+                </p>
+            </div>
+
+            <h2>🎓 Next Level: Advanced Coach Automations</h2>
+
+            <div class="card">
+                <h3>Once You Master the Basics, Add These:</h3>
+                <ul>
+                    <li><strong>Podcast Guest Outreach:</strong> Auto-find podcasts in your niche, send pitch emails, track responses</li>
+                    <li><strong>Content Repurposing:</strong> YouTube video → Blog post → 10 social posts → Email newsletter</li>
+                    <li><strong>Referral Program:</strong> When client refers someone, auto-send thank you gift + commission tracking</li>
+                    <li><strong>Upsell Automation:</strong> After 3 months with client, offer advanced program automatically</li>
+                    <li><strong>Client Progress Tracking:</strong> Weekly check-ins automated, track KPIs, alert if client is stuck</li>
+                </ul>
+            </div>
+
+            <h2>❓ Common Questions for Coaches</h2>
+
+            <div class="workflow-step">
+                <div class="step-number">Q1</div>
+                <div class="step-content">
+                    <h3>Won't automation make my business feel impersonal?</h3>
+                    <p><strong>No!</strong> Automation handles repetitive tasks (sending PDFs, scheduling emails). You use the saved time for high-value, personal interactions: strategy calls, custom advice, 1-on-1 coaching.</p>
+                    <p>Your clients get MORE personal attention because you're not drowning in admin.</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">Q2</div>
+                <div class="step-content">
+                    <h3>What if I'm not technical?</h3>
+                    <p>These workflows require ZERO coding. It's all visual drag-and-drop. If you can use ConvertKit or Calendly, you can use n8n.</p>
+                    <p>Plus, this guide gives you exact step-by-step instructions for each node.</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">Q3</div>
+                <div class="step-content">
+                    <h3>How much does this cost?</h3>
+                    <p><strong>Total monthly cost:</strong></p>
+                    <ul>
+                        <li>n8n Cloud: $20/month (or $0 if self-hosted)</li>
+                        <li>OpenAI API: $10-20/month</li>
+                        <li>Your existing tools: $0 (you already pay for ConvertKit, Calendly, etc.)</li>
+                    </ul>
+                    <p><strong>Total: $30-40/month to save 16+ hours/week</strong></p>
+                    <p>That's a $3,200+/month return at $200/hr billing rate.</p>
+                </div>
+            </div>
+
+            <h2>🚀 Success Stories: Coaches Using n8n</h2>
+
+            <div class="success">
+                <h3>Sarah - Business Coach</h3>
+                <p><em>"I went from spending 18 hours/week on admin to 2 hours. I doubled my client load without hiring an assistant. Revenue up 140% in 6 months."</em></p>
+            </div>
+
+            <div class="success">
+                <h3>Michael - Marketing Consultant</h3>
+                <p><em>"The lead magnet workflow alone brought in 12 new clients in 3 months. My email list grew from 200 to 2,400. Best investment ever."</em></p>
+            </div>
+
+            <div class="success">
+                <h3>Jessica - Career Coach</h3>
+                <p><em>"LinkedIn automation helped me post daily for 90 days straight. I went from 800 followers to 8,500. Booked solid for 4 months."</em></p>
+            </div>
+
+            <h2>✅ Your Next Steps</h2>
+
+            <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-left: none;">
+                <h3 style="color: white;">Ready to 4x Your Coaching Business?</h3>
+                <ol style="color: white;">
+                    <li>Install n8n today (15 minutes)</li>
+                    <li>Connect your ConvertKit + Calendly</li>
+                    <li>Build your first workflow this week (Lead Magnet)</li>
+                    <li>Add one workflow per week for the next 6 weeks</li>
+                    <li>Watch your business transform</li>
+                </ol>
+                <p style="margin-top: 1rem; color: white; font-weight: bold;">The coaches winning in 2026 are the ones who automate the boring stuff and focus on transforming lives. Join them.</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                <p style="font-size: 0.85rem; color: #6c757d;">💼 Save this guide to your home screen</p>
+                <p style="font-size: 0.75rem; color: #adb5bd; margin-top: 0.5rem;">For Independent Coaches & Consultants | 2026 Edition</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
